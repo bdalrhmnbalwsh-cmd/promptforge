@@ -1,0 +1,82 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptForge — Build better AI prompts in 30 seconds</title><meta name="description" content="A free, private prompt builder for ChatGPT, Grok, Claude, Gemini and any other AI. Everything runs in your browser — nothing is uploaded.">
+<meta property="og:title" content="PromptForge — Build better AI prompts in 30 seconds"><meta property="og:description" content="A free, private prompt builder for ChatGPT, Grok, Claude, Gemini and any other AI. Everything runs in your browser — nothing is uploaded."><meta name="theme-color" content="#4f46e5">
+<style>:root{--bg:#f5f7fb;--card:#fff;--tx:#14213d;--mu:#5b6478;--ac:#4f46e5;--ac2:#06b6d4;--bd:#e3e8f2;--ok:#16a34a}
+[data-t=dark]{--bg:#0b1020;--card:#141b34;--tx:#eaf0ff;--mu:#9aa6c6;--bd:#26305a;--ac:#818cf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:16px}header.h{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;border-radius:20px;padding:24px 20px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.logo{font-weight:800;font-size:1.3rem}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:6px 14px;text-decoration:none;font:inherit;cursor:pointer}
+h1{margin:14px 0 6px;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.25}header p{margin:0;opacity:.95;max-width:720px}
+.free{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px;font-size:.88rem}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}.card h2{margin:0 0 12px;font-size:1.1rem}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tpl{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:10px;font:inherit;cursor:pointer;text-align:start}.tpl:hover,.tpl.on{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;margin:8px 0}.chk input{width:18px;height:18px}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;min-height:220px;margin:0;font:.93rem/1.7 ui-monospace,Menlo,Consolas,"Noto Sans Arabic",monospace}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}.b.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.meter{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,var(--ok));transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem;flex-wrap:wrap;gap:6px}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-top:8px}.item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item div{display:flex;gap:6px}.item button{font-size:.85rem;padding:5px 10px}
+ul.tips{margin:0;padding-inline-start:20px;color:var(--mu)}footer{text-align:center;color:var(--mu);padding:20px 0;font-size:.88rem}</style></head><body><div class="w">
+<header class="h"><div class="top"><span class="logo">⚡ PromptForge</span><span><a href="../ar/" hreflang="ar">العربية</a> <button id="theme" type="button">Theme</button></span></div>
+<h1>Build better AI prompts in 30 seconds</h1><p>A free, private prompt builder for ChatGPT, Grok, Claude, Gemini and any other AI. Everything runs in your browser — nothing is uploaded.</p><span class="free">✓ 100% free. No sign-up. No tracking. Your prompts stay on your device (browser storage).</span></header>
+<main class="grid">
+<section class="card full"><h2>1. Start from a template</h2><div class="tpls" id="tpls"></div></section>
+<section class="card"><h2>2. Fill in the details</h2>
+<label for="role">Role (who should the AI act as?)</label><input type="text" id="role" placeholder="e.g. Senior product designer"><label for="goal">Goal (what do you need?)</label><textarea id="goal" placeholder="e.g. Write a launch announcement for my new app"></textarea><label for="context">Context / background</label><textarea id="context" placeholder="Paste any background, facts, or data the AI needs"></textarea><label for="audience">Audience</label><input type="text" id="audience" placeholder="e.g. Beginners, customers, my manager">
+<div class="row"><div><label for="tone">Tone</label><select id="tone"></select></div><div><label for="format">Output format</label><select id="format"></select></div></div>
+<label for="length">Length</label><select id="length"></select>
+<label for="constraints">Rules & constraints (one per line)</label><textarea id="constraints" placeholder="e.g. No jargon
+Max 3 paragraphs"></textarea><label for="examples">Example of what good looks like (optional)</label><textarea id="examples" placeholder="Paste a sample you like"></textarea>
+<label class="chk"><input type="checkbox" id="steps"> Ask the AI to think step by step</label><label class="chk"><input type="checkbox" id="clarify"> Let the AI ask me questions first</label></section>
+<section class="card"><h2>3. Your prompt</h2>
+<div class="meta"><span>Prompt strength: <b id="sct"></b></span><span id="st"></span></div><div class="meter"><i id="bar"></i></div>
+<pre id="out" dir="auto"></pre>
+<div class="btns"><button class="b" id="copy" type="button">Copy prompt</button><button class="b s" id="save" type="button">Save to library</button><button class="b s" id="clear" type="button">Clear</button></div>
+<h2 style="margin-top:20px">Quick tips</h2><ul class="tips"><li>Be specific about the result you want.</li><li>Give context the AI can’t guess.</li><li>Say what format you need.</li><li>Add rules for what to avoid.</li></ul></section>
+<section class="card full"><h2>My library</h2><div id="lib"></div><div class="btns"><button class="b s" id="exp" type="button">Export JSON</button><button class="b s" id="imp" type="button">Import JSON</button><input type="file" id="impf" accept="application/json" hidden></div></section>
+</main><footer>Made by Nexus Tactical Systems</footer></div><script>
+const C={"f":{"role":"Role (who should the AI act as?)","goal":"Goal (what do you need?)","context":"Context / background","audience":"Audience","tone":"Tone","format":"Output format","length":"Length","constraints":"Rules & constraints (one per line)","examples":"Example of what good looks like (optional)","steps":"Ask the AI to think step by step","clarify":"Let the AI ask me questions first"},"h":{"role":"Role","goal":"Task","context":"Context","audience":"Audience","tone":"Tone","format":"Output format","length":"Length","constraints":"Rules","examples":"Example","steps":"Think through the problem step by step before answering.","clarify":"Before answering, ask me up to 3 clarifying questions if anything is unclear."},"tones":["Professional","Friendly","Persuasive","Simple & clear","Technical","Creative"],"formats":["Free text","Bullet list","Step-by-step guide","Table","Email","JSON","Code with comments"],"lengths":["Short","Medium","Detailed"],"tpl":[["✍️","Blog post",{"role":"Experienced content writer","goal":"Write a blog post about [topic]","audience":"General readers","tone":1,"format":0,"length":2,"constraints":"Catchy title\nShort paragraphs\nEnd with a call to action"}],["💻","Code helper",{"role":"Senior software engineer","goal":"Write clean, tested code that [does X] in [language]","audience":"Developers","tone":4,"format":6,"length":1,"constraints":"Explain edge cases\nFollow best practices\nNo unnecessary dependencies"}],["🐞","Debug an error",{"role":"Expert debugger","goal":"Find the cause of this error and fix it","context":"[Paste the error message and the relevant code]","tone":4,"format":2,"length":1,"constraints":"Explain the root cause first\nGive the corrected code"}],["📧","Professional email",{"role":"Business communication coach","goal":"Write an email to [person] about [subject]","audience":"A busy colleague","tone":0,"format":4,"length":0,"constraints":"Clear subject line\nUnder 120 words"}],["📚","Study plan",{"role":"Expert tutor","goal":"Create a 4-week study plan to learn [subject]","audience":"Beginner with 1 hour per day","tone":3,"format":2,"length":2,"constraints":"Weekly goals\nPractice exercises\nA short quiz each week"}],["🎓","Explain simply",{"role":"Teacher who explains complex ideas simply","goal":"Explain [concept] in plain language","audience":"A 12-year-old","tone":3,"format":1,"length":0,"constraints":"Use one analogy\nNo jargon"}],["📈","Marketing copy",{"role":"Direct-response copywriter","goal":"Write 5 ad headlines and a short description for [product]","audience":"Potential customers","tone":2,"format":1,"length":0,"constraints":"Focus on benefits\nHonest claims only"}],["📱","Social media posts",{"role":"Social media strategist","goal":"Write 5 engaging posts about [topic]","audience":"Followers interested in technology","tone":1,"format":1,"length":0,"constraints":"Under 280 characters each\nAdd 2 relevant hashtags"}],["🖼️","AI image prompt",{"role":"Prompt engineer for image generators","goal":"Write a detailed image prompt of [scene]","tone":5,"format":0,"length":1,"constraints":"Describe subject, style, lighting, camera angle, colors\nNo text inside the image"}],["🔐","Security checklist",{"role":"Cybersecurity awareness trainer","goal":"Create a practical security checklist for [personal accounts / small team]","audience":"Non-technical users","tone":3,"format":2,"length":1,"constraints":"Prioritize by impact\nFree tools only"}],["📝","Summarize text",{"role":"Professional editor","goal":"Summarize the text below and list the key points","context":"[Paste the text here]","tone":3,"format":1,"length":0,"constraints":"Keep the original meaning\nMax 5 bullets"}],["💼","Interview prep",{"role":"Experienced hiring manager","goal":"Run a mock interview for the role of [job title]","audience":"Job candidate","tone":0,"format":2,"length":1,"constraints":"Ask one question at a time\nGive feedback after each answer"}]],"sc":{"a":"Add more details","b":"Good","c":"Excellent"},"untitled":"Prompt","copied":"Copied!","copy":"Copy prompt","saved":"Saved","save":"Save to library","libEmpty":"Nothing saved yet. Build a prompt and press “Save to library”.","load":"Load","del":"Delete","empty":"Your prompt will appear here as you type.","words":"words","tokens":"≈ tokens","score":"Prompt strength"};
+const $=id=>document.getElementById(id),KEY='promptforge_lib_v1';
+const T=['role','goal','context','audience','constraints','examples'];
+function fillSel(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')}
+fillSel('tone',C.tones);fillSel('format',C.formats);fillSel('length',C.lengths);
+$('tpls').innerHTML=C.tpl.map((t,i)=>'<button class="tpl" data-i="'+i+'"><span>'+t[0]+'</span><span>'+t[1]+'</span></button>').join('');
+function build(){
+ const v=k=>$(k).value.trim();const L=[];
+ const add=(k,x)=>{if(x)L.push('## '+C.h[k]+'\n'+x)};
+ add('role',v('role'));add('goal',v('goal'));add('context',v('context'));add('audience',v('audience'));
+ if(v('goal')||v('role')){add('tone',C.tones[$('tone').value]);add('format',C.formats[$('format').value]);add('length',C.lengths[$('length').value])}
+ const cons=v('constraints').split('\n').map(s=>s.trim()).filter(Boolean);add('constraints',cons.map(s=>'- '+s).join('\n'));
+ add('examples',v('examples'));
+ const ex=[];if($('steps').checked)ex.push(C.h.steps);if($('clarify').checked)ex.push(C.h.clarify);
+ let out=L.join('\n\n');if(out&&ex.length)out+='\n\n'+ex.join('\n');return out}
+function render(){
+ const p=build();$('out').textContent=p||C.empty;
+ const filled=T.filter(k=>$(k).value.trim()).length;let s=Math.min(100,Math.round((filled/5)*100));
+ $('bar').style.width=s+'%';$('sct').textContent=s<50?C.sc.a:s<85?C.sc.b:C.sc.c;
+ const w=p?p.split(/\s+/).length:0;$('st').textContent=w+' '+C.words+' · '+C.tokens+' '+Math.ceil(p.length/4)}
+document.querySelectorAll('input,textarea,select').forEach(e=>e.addEventListener('input',render));
+function setForm(o){T.forEach(k=>$(k).value=o[k]||'');$('tone').value=o.tone??0;$('format').value=o.format??0;$('length').value=o.length??1;$('steps').checked=!!o.steps;$('clarify').checked=!!o.clarify;render()}
+$('tpls').onclick=e=>{const b=e.target.closest('.tpl');if(!b)return;document.querySelectorAll('.tpl').forEach(x=>x.classList.remove('on'));b.classList.add('on');setForm(C.tpl[b.dataset.i][2])};
+function form(){const o={};T.forEach(k=>o[k]=$(k).value);o.tone=+$('tone').value;o.format=+$('format').value;o.length=+$('length').value;o.steps=$('steps').checked;o.clarify=$('clarify').checked;return o}
+$('copy').onclick=async()=>{const p=build();if(!p)return;try{await navigator.clipboard.writeText(p)}catch(e){const r=document.createRange();r.selectNode($('out'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}$('copy').textContent=C.copied;setTimeout(()=>$('copy').textContent=C.copy,1400)};
+$('clear').onclick=()=>{setForm({});document.querySelectorAll('.tpl').forEach(x=>x.classList.remove('on'))};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function lib(){const a=load();$('lib').innerHTML=a.length?a.map((x,i)=>'<div class="item"><span>'+esc(x.name)+'</span><div><button class="b s" data-l="'+i+'">'+C.load+'</button><button class="b s" data-d="'+i+'">'+C.del+'</button></div></div>').join(''):'<p style="color:var(--mu)">'+C.libEmpty+'</p>'}
+$('save').onclick=()=>{if(!build())return;const a=load();const n=(form().goal||form().role||C.untitled).slice(0,50);a.unshift({name:n,data:form()});store(a.slice(0,200));lib();$('save').textContent=C.saved;setTimeout(()=>$('save').textContent=C.save,1200)};
+$('lib').onclick=e=>{const a=load();if(e.target.dataset.l!==undefined)setForm(a[e.target.dataset.l].data);if(e.target.dataset.d!==undefined){a.splice(e.target.dataset.d,1);store(a);lib()}};
+$('exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(load(),null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='promptforge-library.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),500)};
+$('impf').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const n=JSON.parse(t);if(Array.isArray(n)){store(n.filter(x=>x&&x.name&&x.data).concat(load()).slice(0,200));lib()}}catch(_){}})};
+$('imp').onclick=()=>$('impf').click();
+$('theme').onclick=()=>{const d=document.documentElement;const n=d.dataset.t==='dark'?'light':'dark';d.dataset.t=n;try{localStorage.setItem('pf_theme',n)}catch(e){}};
+try{const t=localStorage.getItem('pf_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.t=t}catch(e){}
+lib();render();</script></body></html>
